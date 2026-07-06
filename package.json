@@ -1,0 +1,47 @@
+{
+  "name": "ai-clipper",
+  "version": "0.1.0",
+  "description": "Local-first AI pipeline that turns YouTube videos into scored, subtitled 9:16 shorts using Whisper, Ollama, and FFmpeg",
+  "type": "module",
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "dev": "nodemon --watch src --ext ts --exec \"tsx src/server.ts\"",
+    "build": "tsc -p tsconfig.json",
+    "build:frontend": "pnpm --dir frontend build",
+    "build:all": "pnpm build && pnpm build:frontend",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "keywords": [
+    "ai",
+    "video",
+    "clipper",
+    "youtube",
+    "shorts",
+    "whisper",
+    "ollama",
+    "ffmpeg",
+    "yt-dlp",
+    "react",
+    "typescript",
+    "express"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "undici": "^8.6.0",
+    "zod": "^4.1.14"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.1.0",
+    "nodemon": "^3.1.14",
+    "tsx": "^4.23.0",
+    "typescript": "^6.0.3"
+  }
+}
